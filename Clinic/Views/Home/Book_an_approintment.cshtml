@@ -1,0 +1,105 @@
+﻿@model IEnumerable<Clinic.Models.Doctor>
+<link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet" />
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+<h1>Book Appointment</h1>
+<!-- Filter Section -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <select id="nameFilter" class="form-select select2" name="Name" >
+            <option value="Id">-- Select Doctor Name --</option>
+          
+
+            @foreach (var item in Model)
+            {
+                <option value="@item.Name ">@item.Name</option>
+            }
+            
+        </select>
+    </div>
+    <div class="col-md-6">
+        <select id="specializationFilter" class="form-select select2" name="Specialization">
+            <option value="Id">-- Select Specialization --</option>
+            @foreach (var item in Model)
+            {
+                <option value="@item.Specialization">@item.Specialization</option>
+            }
+           
+           
+        </select>
+    </div>
+</div>
+<button type="submit" class="btn btn-primary mt-2">Search</button>
+
+<!-- Doctors List -->
+<div class="row" id="doctorsContainer">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-4 mb-4 doctor-card">
+            <div class="card p-2 text-center">
+                <img class="card-img-top"
+                     src="~/images/@item.Img"
+                     alt="@item.Name"
+                     style="width:267px; height:283px; object-fit:contain; display:block; margin:auto;" />
+                <div class="card-body">
+                    <h5 class="card-title doctor-name">@item.Name</h5>
+                    <p class="card-text doctor-specialization">Specialization: @item.Specialization</p>
+                    <a asp-controller="Home"
+                       asp-action="CompleteAppointment"
+                       asp-route-id="@item.Id"
+                      
+                       class="btn btn-primary btn-lg fw-bold w-100 mt-2" >//
+                        Book Appointment
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<!-- JavaScript Filter Logic -->
+<script>
+    const nameInput = document.getElementById('nameFilter');
+    const specInput = document.getElementById('specializationFilter');
+    const doctors = document.querySelectorAll('.doctor-card');
+
+    function filterDoctors() {
+        const nameValue = nameInput.value.toLowerCase();
+        const specValue = specInput.value.toLowerCase();
+
+        doctors.forEach(card => {
+            const name = card.querySelector('.doctor-name').textContent.toLowerCase();
+            const spec = card.querySelector('.doctor-specialization').textContent.toLowerCase();
+
+            if (name.includes(nameValue) && spec.includes(specValue)) {
+                card.style.display = '';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    nameInput.addEventListener('input', filterDoctors);
+    specInput.addEventListener('input', filterDoctors);
+</script>
+<nav aria-label="Page navigation example">
+    <ul class="pagination justify-content-center mt-4">
+       
+            @if (ViewBag.currentpage > 1)
+            {
+            <li class="page-item disabled">
+                <a class="page-link" href="?page=@(ViewBag.currentpage-1)" tabindex="-1" aria-disabled="true">Previous</a>
+            </li>
+            }
+         
+        @for (int i=1;i<ViewBag.totalpages;i++){
+             <li class="page-item"><a class="page-link" href="?page=@i">@i</a></li>
+        }
+        @if (ViewBag.currentpage < ViewBag.totalpages){
+        <li class="page-item">
+            <a class="page-link" href="?page=@(ViewBag.currentpage +1)">Next</a>
+        </li>
+         }
+    </ul>
+</nav>
+  

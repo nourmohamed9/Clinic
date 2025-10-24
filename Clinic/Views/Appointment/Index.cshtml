@@ -1,0 +1,26 @@
+﻿@model IEnumerable<Clinic.Models.Appointment>
+<div class="container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th scope="col">Patient</th>
+                <th scope="col">Doctor</th>
+                <th scope="col">DateTime</th>
+               
+            </tr>
+        </thead>
+        @foreach (var i in Model)
+        {
+            <tbody class="table-group-divider">
+                <tr>
+                <th scope="row">@i.Patientcs.Name</th>
+                <td>@i.doctor.Name</td>
+                <td>@i.AppointmentDate</td >
+                  <td>   @i.AppointmentTime</td>
+                
+            </tr>
+           
+        </tbody>
+        }
+    </table>
+</div>

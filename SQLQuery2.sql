@@ -1,0 +1,10 @@
+﻿insert into  Patientcs ( Name) values ( 'Marylinda');
+insert into  Patientcs ( Name) values ('Alyss');
+insert into  Patientcs ( Name) values ( 'Wenonah');
+insert into  Patientcs ( Name) values ( 'Titus');
+insert into  Patientcs ( Name) values ( 'Emile');
+insert into  Patientcs ( Name) values ( 'Katherina');
+insert into  Patientcs ( Name) values ( 'Ibrahim');
+insert into  Patientcs ( Name) values ( 'Jourdain');
+insert into  Patientcs ( Name) values ( 'Peggie');
+insert into  Patientcs ( Name) values ( 'Ninon');

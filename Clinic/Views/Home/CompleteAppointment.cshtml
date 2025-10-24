@@ -1,0 +1,87 @@
+﻿@model Clinic.Models.Doctor
+<h1>Complete Appointment with  @Model.Name</h1>
+
+<form id="appointmentForm" method="post" asp-action="CompleteAppointment" asp-controller="Home">
+    <input type="hidden" name="DoctorId" value="@Model.Id" />
+    <div class="form-group">
+        <label for="patientName">Patient Name:</label>
+        <input type="text" class="form-control" id="patientName" name="patientName">
+    </div>
+    <div class="form-group">
+        <label for="appointmentDate">Appointment Date:</label>
+        <input type="date" class="form-control" id="appointmentDate" name="appointmentDate">
+    </div>
+    <div class="form-group">
+        <label for="appointmentTime">Appointment Time:</label>
+        <input type="time" class="form-control" id="appointmentTime" name="appointmentTime" step="1800" min="09:00" max="17:00">
+    </div>
+    <br />
+    <button type="submit" class="btn btn-primary" id="submitBtn" href="/Appointment/index ">Complete Appointment</button>
+  
+</form>
+<script>
+    //  
+    const appointmentDate = document.getElementById("appointmentDate");
+    appointmentDate.addEventListener("input", function () {
+        const selectedDate = new Date(this.value);
+        const day = selectedDate.getUTCDay(); //
+
+        if (day === 5 || day === 6) {
+            alert("canot choose friday or saturday");
+            this.value = "";
+        }
+    });
+ 
+    const appointmentTime = document.getElementById("appointmentTime");
+
+    function generateTimeSlots() {
+        const startHour = 9;
+        const endHour = 17;
+
+        for (let hour = startHour; hour < endHour; hour++) {
+            for (let min of [0, 30]) {
+                const h = hour.toString().padStart(2, "0");
+                const m = min.toString().padStart(2, "0");
+                const time = `${h}:${m}`;
+                const option = document.createElement("option");
+                option.value = time;
+                option.textContent = time;
+                appointmentTime.appendChild(option);
+            }
+        }
+    }
+
+    generateTimeSlots();
+</script>
+
+<!-- Success Modal -->
+@*<div class="modal fade" id="successModal" tabindex="-1" aria-labelledby="successModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="successModalLabel">Appointment Completed</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Your appointment has been successfully completed. Thank you!</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var appointmentForm = document.getElementById('appointmentForm');
+        appointmentForm.addEventListener('submit', function (e) {
+            // Show the success modal after form submission
+            var myModal = new bootstrap.Modal(document.getElementById('successModal'), {
+                backdrop: 'static',
+                keyboard: false
+            });
+            myModal.show();
+            // Prevent the default form submission
+            e.preventDefault();
+        });
+    });
+</script>
+*@
