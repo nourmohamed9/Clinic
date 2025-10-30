@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Numerics;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace Clinic.Controllers
 {
@@ -51,19 +52,19 @@ namespace Clinic.Controllers
             ViewBag.currentpage = page;
           doctors=  doctors.Skip((page-1)*2).Take(2);
           var doctor=  _context.doctors.AsNoTracking().AsQueryable();
-            ViewData["doctors"]=doctor.AsNoTracking().ToList();
+            //ViewData["doctors"]=doctor.AsNoTracking().ToList();
             var i = _context.doctors.Where(e => e.Id == id).FirstOrDefault();
             return View(doctors.AsEnumerable());
 
 
 
         }
-        public IActionResult CompleteAppointment(int id, int DoctorId, string PatientName, DateTime? AppointmentDate,TimeSpan ?AppointmentTime)//
+        public IActionResult CompleteAppointment(int id)//
         {
             var data = new SampleDataDoctor();
             var doctor = data.doctors.FirstOrDefault(d => d.Id == id);
             //
-            if (AppointmentDate is not null)
+           /* if (AppointmentDate is not null)
             {
                 ViewBag.AppointmentDate = AppointmentDate;
             }
@@ -100,23 +101,29 @@ namespace Clinic.Controllers
                 });
 
                 ViewBag.Message = "saved ";*/
-            }
-            Appointment appointment = new Appointment() { DoctorId = DoctorId, PatientName = PatientName, AppointmentDate = AppointmentDate.Value, AppointmentTime = AppointmentTime.Value };
+           /* }*/
+         /*   Appointment appointment = new Appointment() { DoctorId = DoctorId, PatientName = PatientName, AppointmentDate = AppointmentDate.Value, AppointmentTime = AppointmentTime.Value };
+            _context.Appointment.Add(appointment);
+            _context.SaveChanges();*/
+            
+
+            // return View(doctor);
+            return View(doctor);
+        }
+
+        [HttpPost]
+        public IActionResult CompleteAppointment( int Id,string? patientName,DateOnly ? AppointmentDate, TimeOnly? AppointmentTime)
+               
+        {
+            var doctor = _context.doctors.FirstOrDefault(d => d.Id == Id);
+
+            Appointment appointment = new Appointment() { DoctorId = Id, PatientName = patientName, AppointmentDate = AppointmentDate.Value, AppointmentTime = AppointmentTime.Value };
             _context.Appointment.Add(appointment);
             _context.SaveChanges();
 
 
-            // return View(doctor);
             return RedirectToAction("Index", "Appointment");
-        }
-
-        [HttpPost]
-        public IActionResult CompleteAppointment(string patientName,DateOnly appointmentDate ,DateTime appointmentTime)
-               
-        {
-         
-            return View();
-
+            //return View(doctor);
         }
         /*public IActionResult Appointment()//
         {
